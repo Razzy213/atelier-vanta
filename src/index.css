@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-obsidian: #050505;
+  --bg-carbon: #0c0c0d;
+  --surface-glass: rgba(20, 20, 22, 0.72);
+  --border-hairline: rgba(242, 239, 233, 0.08);
+  --accent-tungsten: #e59a38;
+  --accent-bronze: #9a6324;
+  --text-chalk: #f2efe9;
+  --text-titanium: #8a8782;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--border-hairline);
+  }
+
+  html {
+    background-color: var(--bg-obsidian);
+    color: var(--text-chalk);
+    font-family: 'Space Grotesk', sans-serif;
+    scroll-behavior: auto;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-obsidian);
+    color: var(--text-chalk);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Editorial matte-charcoal glass surface */
+.glass-panel {
+  background: rgba(20, 20, 22, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(242, 239, 233, 0.08);
+}
+
+.glass-panel-strong {
+  background: rgba(14, 14, 16, 0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(242, 239, 233, 0.1);
+}
+
+/* Subtle architectural noise texture for surfaces (pure SVG data URI, zero external assets) */
+.studio-grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Custom ultra-thin range slider for Gloss / Wax inspection */
+input[type='range'].vanta-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].vanta-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(90deg, rgba(138, 135, 130, 0.35), rgba(229, 154, 56, 0.9));
+}
+
+input[type='range'].vanta-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -6px;
+  height: 14px;
+  width: 14px;
+  border-radius: 1px;
+  background: #e59a38;
+  border: 1px solid #f2efe9;
+  box-shadow: 0 0 14px rgba(229, 154, 56, 0.55);
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].vanta-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type='range'].vanta-slider::-moz-range-track {
+  height: 2px;
+  background: linear-gradient(90deg, rgba(138, 135, 130, 0.35), rgba(229, 154, 56, 0.9));
+}
+
+input[type='range'].vanta-slider::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  border-radius: 1px;
+  background: #e59a38;
+  border: 1px solid #f2efe9;
+  box-shadow: 0 0 14px rgba(229, 154, 56, 0.55);
+}
+
+/* Custom scrollbar - discreet obsidian */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(229, 154, 56, 0.35);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(229, 154, 56, 0.7);
+}
+
+/* Overhead preloader tungsten flicker animation */
+@keyframes tungstenFlicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 28px rgba(229, 154, 56, 0.75), 0 0 80px rgba(229, 154, 56, 0.32);
+  }
+  20%, 24%, 55% {
+    opacity: 0.25;
+    box-shadow: 0 0 6px rgba(229, 154, 56, 0.2);
+  }
+}
+
+.animate-tungsten-flicker {
+  animation: tungstenFlicker 2.4s ease-in-out infinite;
+}
+
+@keyframes hotspotPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.hotspot-ring {
+  animation: hotspotPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes stageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-stage-reveal {
+  animation: stageReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
